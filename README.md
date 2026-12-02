@@ -1,10 +1,10 @@
 # EXPERIMENT--03-INTERFACING IOT DEVELOPMENT BOARD AND CONFIGURE USART FOR TRANSFERRING STRINGS 
 
-**DATE:**
+**DATE: 01/12/2026**
 
-**NAME:**
+**NAME: Prasanth T**
 
-**ROLL NO:**
+**ROLL NO: 212224040243**
 
 **DEPARTMENT:**
 
@@ -91,10 +91,44 @@ UART transmits and receives data asynchronously, meaning there is no shared cloc
 
 ## STM 32 CUBE PROGRAM :
 
+```c
+#include "main.h"
+#include "stdio.h"
+int __io_putchar(int ch)
+{
+  HAL_UART_Transmit(&huart2, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
+  return ch;
+}
+UART_HandleTypeDef huart2;
+
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+static void MX_USART2_UART_Init(void);
+
+int main(void)
+{
+  HAL_Init();
+  SystemClock_Config();
+
+  MX_GPIO_Init();
+  MX_USART2_UART_Init();
+  
+  while (1)
+  {
+   
+     printf("Saveetha Engineering College\n");
+     HAL_Delay(500);
+  }
+}
+
+```
 
 
 ## Output screen shots of Serial port utility   :
- 
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/ff2ba3a9-a1bd-4a7e-8657-d80a8edcf0bf" />
+<img width="1152" height="826" alt="image" src="https://github.com/user-attachments/assets/ebae775a-39b0-4048-a4cb-af9cf48e47ea" />
+
+
  
  
  
